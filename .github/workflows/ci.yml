@@ -1,0 +1,41 @@
+# Spec suite on every OS (ubuntu-latest / macos-latest / windows-latest).
+# No external services are needed: the demo CRails app lives inside the
+# spec itself, and Chromium comes from the Google Chrome preinstalled
+# on GitHub runner images — CHROMIUM_BIN just points at the per-OS
+# binary (auto-detection only covers PATH names like chromium/
+# google-chrome, which Windows and macOS runners don't provide).
+#
+# Windows caveat: Crystal's Windows builds are still preview/experimental
+# tier, so this job may trail the other two while the port settles.
+
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  spec:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            chromium_bin: google-chrome
+          - os: macos-latest
+            chromium_bin: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          - os: windows-latest
+            chromium_bin: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    name: crystal spec (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    env:
+      CHROMIUM_BIN: ${{ matrix.chromium_bin }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: latest
+      - run: shards install
+      - run: crystal spec --error-trace

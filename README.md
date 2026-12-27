@@ -1,5 +1,10 @@
 # capybara.cr
 
+[![CI](https://github.com/OrelSokolov/capybara.cr/actions/workflows/ci.yml/badge.svg)](https://github.com/OrelSokolov/capybara.cr/actions/workflows/ci.yml)
+![Linux](https://img.shields.io/badge/OS-Linux-blue?logo=linux&logoColor=white)
+![macOS](https://img.shields.io/badge/OS-macOS-black?logo=apple&logoColor=white)
+![Windows](https://img.shields.io/badge/OS-Windows-blue?logo=windows&logoColor=white)
+
 A Crystal port of **Capybara 3.40.0** (P0 scope) — browser-level system
 testing for CRails applications, built on a minimal homegrown CDP client
 (Chrome DevTools Protocol) over the stdlib `HTTP::WebSocket`, with no
@@ -73,6 +78,11 @@ chromium/chromium-browser/google-chrome[-stable]; launched headless
 ```sh
 crystal spec
 ```
+
+CI runs the same suite on Linux, macOS and Windows (`ubuntu-latest`,
+`macos-latest`, `windows-latest`) via the preinstalled Google Chrome
+(`CHROMIUM_BIN` is set per runner); the spec skips cleanly when no
+chromium binary is available.
 
 Oracle: `oracle/capybara_cases.rb` runs a mini Rack app with fixed HTML
 through the real capybara 3.40.0 + selenium-webdriver (headless Chrome) —
