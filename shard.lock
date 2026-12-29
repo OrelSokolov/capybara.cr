@@ -1,38 +1,62 @@
 version: 2.0
 shards:
   action_pack_cr:
-    path: ../action_pack.cr
-    version: 0.1.0
+    git: https://github.com/orelsokolov/action_pack.cr.git
+    version: 0.2.24
 
   action_view_cr:
-    path: ../action_view.cr
-    version: 0.1.0
+    git: https://github.com/orelsokolov/action_view.cr.git
+    version: 0.1.25
 
   active_support_cr:
-    path: ../active_support.cr
+    git: https://github.com/orelsokolov/active_support.cr.git
+    version: 0.1.16
+
+  attr_reader_cr:
+    git: https://github.com/orelsokolov/attr_reader.cr.git
     version: 0.1.0
+
+  brotli:
+    git: https://github.com/orelsokolov/brotli.cr.git
+    version: 0.3.0
 
   db:
     git: https://github.com/crystal-lang/crystal-db.git
-    version: 0.14.0
+    version: 0.15.0
+
+  erb_cr:
+    git: https://github.com/orelsokolov/erb.cr.git
+    version: 0.1.7
+
+  fswatch:
+    git: https://github.com/orelsokolov/fswatch.cr.git
+    version: 0.1.0+git.commit.2c08afae36cff7199f69698cc7e9aa4cf27b2ea0
 
   icr:
     git: https://github.com/orelsokolov/icr.cr.git
-    version: 1.3.0
+    version: 1.8.0
 
   importmap_cr:
-    path: ../importmap.cr
-    version: 0.1.0
+    git: https://github.com/orelsokolov/importmap.cr.git
+    version: 0.1.1
 
   pg:
     git: https://github.com/will/crystal-pg.git
-    version: 0.30.0
+    version: 0.32.0
+
+  project_watch:
+    git: https://github.com/orelsokolov/project_watch.cr.git
+    version: 0.1.0
+
+  propshaft_cr:
+    git: https://github.com/orelsokolov/propshaft.cr.git
+    version: 0.1.5
 
   railties_cr:
-    path: ../../rails.cr/railties.cr
-    version: 0.1.0
+    git: https://github.com/orelsokolov/railties.cr.git
+    version: 0.1.22
 
   redis:
     git: https://github.com/jgaskins/redis.git
-    version: 0.16.0
+    version: 0.17.0
 
