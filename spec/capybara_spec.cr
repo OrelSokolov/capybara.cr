@@ -184,7 +184,9 @@ describe "capybara port (capybara 3.40.0 oracle)" do
 
   it "screenshot" do
     PAGE.visit "/"
-    path = "/tmp/capybara_mirror_screenshot.png"
+    # OS temp dir — /tmp does not exist on Windows (Dir.tempdir resolves
+    # TMPDIR on unix, GetTempPath on win32).
+    path = File.join(Dir.tempdir, "capybara_mirror_screenshot.png")
     File.delete(path) if File.exists?(path)
     PAGE.save_screenshot(path)
     result = File.exists?(path) && File.size(path) > 0 ? "present" : "missing"
